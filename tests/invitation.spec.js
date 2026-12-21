@@ -36,8 +36,7 @@ test('in ảnh, ghép hình mở khóa thông tin, thả tim và RSVP', async ({
   await page.fill('#rsvp-name', 'Khách thử');
   await page.getByRole('button', { name: /xác nhận/i }).click();
   await expect(page.getByText('Nhận được rồi nè!')).toBeVisible();
-  // Chưa có sheetEndpoint: câu trả lời chỉ lưu trong trình duyệt, không gửi đi đâu.
-  expect(posted).toEqual([]);
+  expect(posted).toEqual([expect.objectContaining({ name: 'Khách thử', attending: 'yes', companions: 2 })]);
 
   for (const width of [320, 375, 430, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
@@ -53,4 +52,19 @@ test('các buổi tiệc hiện đúng ngày giờ và địa chỉ', async ({ p
   await expect(venue('Lễ thành hôn')).toContainText('Chủ Nhật 03.01.2027 · 11:00');
   await expect(venue('Nhà gái')).toContainText('Thôn Om Làng, xã Cao Dương, tỉnh Phú Thọ');
   await expect(venue('Nhà gái').locator('.h4')).toHaveCount(0);
+});
+
+test('nút nhạc luôn nổi trên cùng khi cuộn xuống các phần sau', async ({ page }) => {
+  await page.goto('/');
+  const music = page.locator('.hero__music');
+  for (const id of ['album', 'thong-tin', 'agenda', 'rsvp', 'cam-on']) {
+    await page.locator(`#${id}`).scrollIntoViewIfNeeded();
+    const onTop = await music.evaluate(btn => {
+      const r = btn.getBoundingClientRect();
+      return btn.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    });
+    expect(onTop, `nút nhạc bị che ở #${id}`).toBe(true);
+  }
+  await music.click();
+  await expect(music).toHaveAttribute('aria-label', /Tắt nhạc nền|Bật nhạc nền/);
 });

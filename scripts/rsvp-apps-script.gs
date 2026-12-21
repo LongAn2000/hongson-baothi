@@ -2,7 +2,7 @@
  * Nhận RSVP của thiệp cưới vào Google Sheet.
  *
  * Sheet nhận dữ liệu: "hongson-baothi"
- *   https://docs.google.com/spreadsheets/d/1lKRS3yLK67OwYYNp8KetAMWScPblIPRfaLnnfdChGpM/edit
+ *   https://docs.google.com/spreadsheets/d/1aP_STdLwtUYmaaLTPtFIwkFMD_6ZUK9IKFXKutxpmIE/edit
  *
  * Cài đặt:
  * 1. Mở Sheet trên → Tiện ích mở rộng → Apps Script, xoá code mẫu, dán toàn bộ file này vào, bấm Lưu.
@@ -18,7 +18,7 @@
  *   Link thiệp ...?to=<slug> sẽ hiện "Dear <tên>," và tự điền tên vào form.
  */
 
-const SPREADSHEET_ID = '1lKRS3yLK67OwYYNp8KetAMWScPblIPRfaLnnfdChGpM';
+const SPREADSHEET_ID = '1aP_STdLwtUYmaaLTPtFIwkFMD_6ZUK9IKFXKutxpmIE';
 const GUEST_SHEET = 'Khách mời';
 const HEADERS = ['Thời gian', 'Tên', 'Có đi không', 'Số người đi cùng', 'Tên người đi cùng', 'Lời nhắn', 'Slug'];
 

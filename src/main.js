@@ -44,7 +44,7 @@ const invitationType = () => state.guest?.type ?? 'general';
 /* ---------- Hero ---------- */
 
 function heroHtml() {
-  const { couple, dateLabel: d, hero, music } = C;
+  const { couple, dateLabel: d, hero } = C;
   const dear = state.guest
     ? `<p class="hero__dear">Dear ${esc(state.guest.name)},<span class="hero__invite">${esc(hero.invite)}</span></p>`
     : '';
@@ -89,20 +89,23 @@ function heroHtml() {
         <button type="button" class="hero__scrollCue" data-scroll-cue>Cuộn xuống nha</button>
       </div>
     </div>
-    ${
-      music.src
-        ? `<audio src="${url(music.src)}" loop preload="none"></audio>
-    <button type="button" class="hero__music" aria-pressed="false" aria-label="Bật nhạc nền"><span class="hero__musicBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>`
-        : ''
-    }
   </section>`;
+}
+
+// Nút nhạc nằm ngoài #hero: #hero có isolation: isolate nên nút bên trong bị các phần sau đè lên khi cuộn.
+function musicHtml() {
+  const { music } = C;
+  return music.src
+    ? `<audio src="${url(music.src)}" loop preload="none"></audio>
+    <button type="button" class="hero__music" aria-pressed="false" aria-label="Bật nhạc nền"><span class="hero__musicBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>`
+    : '';
 }
 
 function initHero() {
   const section = document.getElementById('hero');
   const photo = section.querySelector('.hero__photo');
-  const audio = section.querySelector('audio');
-  const musicBtn = section.querySelector('.hero__music');
+  const audio = document.querySelector('main > audio');
+  const musicBtn = document.querySelector('main > .hero__music');
   let phase = 'idle';
   let timer;
 
@@ -756,7 +759,7 @@ async function boot() {
   document.title = C.meta.title;
   await loadGuest();
   document.querySelector('main').innerHTML =
-    heroHtml() + galleryHtml() + detailsHtml() + agendaHtml() + dresscodeHtml() + rsvpHtml() + thankYouHtml();
+    heroHtml() + galleryHtml() + detailsHtml() + agendaHtml() + dresscodeHtml() + rsvpHtml() + thankYouHtml() + musicHtml();
   initHero();
   initGallery();
   initDetails();

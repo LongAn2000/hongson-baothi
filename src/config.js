@@ -186,4 +186,4 @@ export const thankYou = {
 
 // URL Google Apps Script nhận RSVP (POST JSON) và tra khách theo ?to=slug (GET).
 // Để trống: câu trả lời chỉ lưu trong localStorage của trình duyệt khách.
-export const sheetEndpoint = '';
+export const sheetEndpoint = 'https://script.google.com/macros/s/AKfycbyqWv3EiTIQTtkLVP53EsQn3w0b9xQ-CBs_TJsIIzkRnSRFHpdcARIfFhQonciu1PFI/exec';
