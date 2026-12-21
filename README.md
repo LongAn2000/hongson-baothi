@@ -34,6 +34,7 @@ Nhạc nền `public/music/nhac-nen.mp3` (Bài Này Không Để Đi Diễn) l�
 
 ## Deploy
 
-Chưa có tên miền. Workflow `.github/workflows/deploy.yml` sẵn sàng: tạo repo GitHub, bật Settings → Pages → GitHub Actions rồi push lên `main`.
-Có tên miền riêng thì thêm `public/CNAME`; dùng link dạng `username.github.io/<repo>/` thì đổi `base` trong `vite.config.js` thành `'/<repo>/'`.
+Push lên `main` thì GitHub Actions (`.github/workflows/deploy.yml`) tự build và đăng lên GitHub Pages tại tên miền phụ
+**https://hongson-baothi.amptb.online/** (khai báo trong `public/CNAME` và Settings → Pages → Custom domain;
+DNS của amptb.online: bản ghi CNAME `hongson-baothi` → `longan2000.github.io`).
 RSVP hiện chỉ lưu trong trình duyệt khách (`sheetEndpoint` để trống); muốn nhận qua Google Sheet thì làm theo `scripts/rsvp-apps-script.gs`.

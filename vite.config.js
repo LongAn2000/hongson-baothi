@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Thiệp chạy ở gốc tên miền (base '/'). Đăng ở GitHub Pages dạng username.github.io/repo thì đổi base thành '/<tên-repo>/'.
+// Thiệp chạy ở gốc tên miền phụ https://hongson-baothi.amptb.online/ (xem public/CNAME).
 export default defineConfig(() => ({
   base: '/',
   // Keep CSS syntax older iPhones understand, e.g. (max-width: …) instead of (width <= …).
